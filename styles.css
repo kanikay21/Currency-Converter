@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0c10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow', sans-serif;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 255, 180, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 180, 255, 0.04) 0%, transparent 50%);
+}
+
+.converter-card {
+  background: #11141a;
+  border: 1px solid #1e2530;
+  border-radius: 4px;
+  padding: 36px 40px;
+  width: 420px;
+  box-shadow:
+    0 0 0 1px rgba(0,255,180,0.03),
+    0 24px 64px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.converter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffb4, #00b4ff, transparent);
+  opacity: 0.6;
+}
+
+.converter-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.ticker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ffb4;
+  box-shadow: 0 0 8px #00ffb4;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+h1 {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: #4a5568;
+  font-weight: 400;
+}
+
+.field-label {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #3a4456;
+  margin-bottom: 8px;
+}
+
+.amount-input {
+  width: 100%;
+  background: #0d1017;
+  border: 1px solid #1e2530;
+  border-radius: 3px;
+  color: #e8edf5;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 28px;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: textfield;
+}
+
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.amount-input:focus {
+  border-color: #00ffb4;
+  box-shadow: 0 0 0 1px rgba(0,255,180,0.15), inset 0 0 20px rgba(0,255,180,0.02);
+}
+
+.selects-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.selects-row .field-group {
+  flex: 1;
+}
+
+.arrow-divider {
+  color: #2a3444;
+  font-size: 20px;
+  padding-bottom: 14px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.currency-select {
+  width: 100%;
+  background: #0d1017;
+  border: 1px solid #1e2530;
+  border-radius: 3px;
+  color: #8899aa;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  padding: 12px 14px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%233a4456'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  transition: border-color 0.2s;
+}
+
+.currency-select:focus {
+  border-color: #00b4ff;
+}
+
+.result-box {
+  margin-top: 28px;
+  padding: 20px;
+  background: #0d1017;
+  border: 1px solid #1e2530;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-box::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,180,255,0.3), transparent);
+}
+
+.result-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #3a4456;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.result-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 32px;
+  color: #00ffb4;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 20px rgba(0,255,180,0.3);
+}
+
+.result-rate {
+  margin-top: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #3a4456;
+  letter-spacing: 0.05em;
+}
